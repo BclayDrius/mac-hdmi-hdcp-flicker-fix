@@ -43,6 +43,7 @@ Después de cada paso, mide tres veces en unos 10 minutos. Quedó resuelto si la
 
 **Primero, gratis:**
 
+0. **Suspende el Mac y despiértalo** (menú Apple → Suspender, o cierra la tapa unos segundos). En mi caso el bucle llevaba 94 minutos sin un solo éxito y se cortó en la primera suspensión; desde entonces cada despertar trae unos segundos de parpadeo y luego queda estable. Reiniciar el enlace con BetterDisplay no sirvió.
 1. **Reinicio en frío, desenchufando todo.** Apaga el Mac (Apagar, no Reiniciar). Desconecta el HDMI y desenchufa *el cable de corriente del monitor* del tomacorriente. Espera un minuto, vuelve a enchufar el monitor, prende el Mac y conecta solo ese monitor. El botón de apagado del monitor no basta: su chip HDMI sigue con corriente.
 2. **Menú del monitor:** opciones de HDCP, versión HDMI o CEC, si las tiene.
 3. **Otro cable HDMI**, certificado y de 1 m o menos.

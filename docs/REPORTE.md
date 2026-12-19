@@ -80,8 +80,15 @@ Medido con [`scripts/hdcp-check.sh`](../scripts/hdcp-check.sh) a partir de los r
 | 02:14 | BetterDisplay `connected off` (desconectar por software) | — | No disponible sin Pro |
 | 02:30 | BetterDisplay `perform -reinitialize` (reinicio del enlace) | 32,5 | Sin efecto |
 | — | DDC/CI hacia el monitor (para cambiar su menú) | — | El monitor no responde a DDC |
+| 03:12:56 | **El Mac se suspende** (pantallas apagadas 3 s) y despierta | 0 | **Resuelve el bucle.** Primer `authenticated=1` en 94 minutos; no vuelve |
 
 Además, tras algunas reconexiones aparecen ventanas tranquilas al azar (31 s, 213 s, 348 s). Por eso **una sola medición de 1 minuto no sirve para comparar**: hay que medir 2 minutos, varias veces, durante al menos 10 minutos.
+
+### 5.1 Actualización (15:45): la suspensión cortó el bucle
+
+Después de 94 minutos de bucle continuo (01:39–03:13, ~33 reautenticaciones por minuto y ningún éxito), el Mac se suspendió a las 03:12:56. Al despertar, a las 03:12:59, el HDCP se autenticó por primera vez y el bucle no volvió. Desde entonces cada vez que la pantalla despierta hay una ráfaga corta (4 a 12 reintentos, 4 a 15 s) que termina en `authenticated=1`. Entre 14:33 y 15:45, con el monitor en uso, hubo un solo fallo, a las 15:39:58: el monitor bajó y subió su señal de conexión (HPD) y el HDCP se recuperó en 0,9 s. Medición de 15:34 a 15:44: 1 reautenticación en 10 minutos. Detalle en [`evidence/sleep-wake-timeline.txt`](../evidence/sleep-wake-timeline.txt).
+
+Lectura: suspender apaga del todo el convertidor MCDP2920 y lo saca del estado trabado; `reinitialize` de BetterDisplay solo reentrena el enlace y no basta. Es una sola observación: si el bucle vuelve, suspender es lo primero que hay que probar y medir. El usuario todavía ve artefactos sueltos de vez en cuando; la mayoría no deja rastro en los registros, lo que apunta a ruido de señal en el cable o el monitor (paso 3 de abajo) más que a HDCP.
 
 ## 6. Qué queda por hacer (requiere manos en el equipo)
 

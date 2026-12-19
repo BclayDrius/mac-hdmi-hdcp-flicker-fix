@@ -41,6 +41,7 @@ After each step, measure three times over ~10 minutes. Fixed = `reauth=0` all th
 
 Free first:
 
+0. **Sleep and wake the Mac** (Apple menu → Sleep, or close the lid for a few seconds). Here the loop had run 94 minutes without a single success and stopped at the first sleep; since then each wake brings a few seconds of flicker and then it's stable. BetterDisplay's link reset didn't help.
 1. **Full power cycle**: shut the Mac down (Shut Down, not Restart), unplug HDMI *and the monitor's power cord* from the wall, wait 60 s+, plug the monitor back in, boot the Mac and connect only that monitor. The monitor's soft power button keeps its HDMI chip powered.
 2. **Monitor menu**: HDCP, HDMI version (1.4/2.0) or CEC options, if any.
 3. **Different certified HDMI cable**, ≤ 1 m, no couplers.

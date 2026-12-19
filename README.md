@@ -67,6 +67,7 @@ Después de cada paso corre `zsh hdcp-check.sh 2` tres veces en unos 10 minutos.
 
 Gratis:
 
+0. **Primero, suspende el Mac y despiértalo.** Menú Apple → Suspender (o cierra la tapa unos segundos) y vuelve a abrir. En mi caso el bucle llevaba 94 minutos seguidos sin un solo éxito y se cortó en la primera suspensión: el HDCP se autenticó al despertar y no volvió. Desde entonces cada vez que la pantalla despierta hay de 4 a 15 segundos de parpadeo y luego queda estable ([cronología](evidence/sleep-wake-timeline.txt)). Reiniciar el enlace con BetterDisplay no sirvió; suspender sí, probablemente porque apaga del todo el convertidor HDMI. Si el bucle vuelve, repite esto antes de nada.
 1. **Reinicio en frío, desenchufando todo.** Apaga el Mac (Apagar, no Reiniciar). Desconecta el cable HDMI y desenchufa el **cable de corriente del monitor** del tomacorriente. Espera al menos 60 segundos. Vuelve a enchufar el monitor, prende el Mac y conecta solo ese monitor. Apagar el monitor con su botón no basta: su chip HDMI sigue con corriente.
 2. **Menú del monitor.** Busca opciones de HDCP, versión HDMI (1.4/2.0) o CEC y cambia una a la vez. Muchos monitores genéricos no las tienen: si no aparecen, salta este paso.
 3. **Otro cable HDMI** certificado, de 1 m o menos, sin uniones ni adaptadores. Busca «cable HDMI Premium High Speed certificado 1 m».
@@ -81,6 +82,8 @@ Si sigue, saca a este monitor de la negociación HDCP:
 Con cualquiera de los tres, el script debería dejar de mostrar `reauth` en `/HDMI`. Si no, devuélvelo.
 
 > Nota: los equipos que quitan HDCP pueden estar restringidos por ley en algunos países, y con ellos no se reproduce contenido protegido. Revisa la normativa local.
+
+**Sí funcionó aquí:** suspender y despertar el Mac (paso 0).
 
 **No funciona (probado aquí):** cambiar resolución, Hz o formato de color (RGB / YCbCr); reiniciar el enlace con BetterDisplay (`reinitialize`).
 
@@ -116,6 +119,7 @@ If the second hop fails, the converter raises `REAUTH_REQ` and macOS **retries e
 
 After each step run `zsh hdcp-check.sh 2` three times over ~10 minutes. **Fixed** = `reauth=0` all three times and no flashing.
 
+0. **First, sleep and wake the Mac** (Apple menu → Sleep, or close the lid for a few seconds). Here the loop had run 94 minutes without a single success and stopped at the first sleep: HDCP authenticated on wake and the loop never came back. Since then each wake shows 4–15 s of flicker, then it's stable ([timeline](evidence/sleep-wake-timeline.txt)). BetterDisplay's link reset didn't help; sleep did, probably because it fully powers down the HDMI converter. If the loop returns, do this first.
 1. **Full power cycle**: shut the Mac down (Shut Down, not Restart), unplug HDMI *and the monitor's power cord* from the wall, wait 60 s+, plug the monitor back in, boot the Mac and connect only that monitor.
 2. **Monitor menu**: HDCP, HDMI version (1.4/2.0) or CEC options, one at a time. Skip if there are none.
 3. **Certified HDMI cable** ≤ 1 m, no couplers ("Premium High Speed certified HDMI cable").

@@ -1,0 +1,16 @@
+# 2026-12-19, MacBook Pro 14" M1 Pro, Teros on the built-in HDMI port.
+# Events per minute: REAUTH = hdcpReauthenticationRequest, AUTH_OK = HDCP authenticated=1,
+# HPD0/HPD1 = HDMI hot-plug low/high. Display on/off from `pmset -g log`.
+#
+# 01:39-03:13  REAUTH ~33/min continuously, no AUTH_OK in 94 minutes.
+# 03:12:56     Mac goes to sleep ("Software Sleep"), display off.
+# 03:12:59     Display on. 03:13 -> first AUTH_OK of the session. Loop stops.
+#
+# After that, every wake shows a short burst and then authenticates:
+08:38  display on   REAUTH 12 (~15 s)
+12:08  display on   REAUTH 8  (~8 s)
+13:03  display on   HPD0/HPD1 x2, REAUTH 4 (~4 s)
+14:33  display on   REAUTH 6, HPD0/HPD1, AUTH_OK (~8 s)
+15:39  (no wake)    REAUTH 1, HPD0/HPD1, AUTH_OK in 0.9 s   <- only glitch while in use, 14:33-15:45
+#
+# Measured 15:34-15:44 with scripts/hdcp-check.sh 10: reauth=1 in 10 min (0.1/min).
