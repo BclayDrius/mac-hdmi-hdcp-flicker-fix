@@ -1,8 +1,9 @@
+# Eventos HDCP por hora. hdmi = DCPEXT0 con AppleDCPMCDP29XX (puerto HDMI); dcpext0-usbc = DCPEXT0 con DCPDP13Service (USB-C); otro = DCPEXT1
 2026-12-18 12h otro conexion 1
 2026-12-18 12h otro ok 1
-2026-12-18 22h hdmi conexion 1
-2026-12-18 22h hdmi ok 1
-2026-12-18 23h hdmi ok 1
+2026-12-18 22h dcpext0-usbc conexion 1
+2026-12-18 22h dcpext0-usbc ok 1
+2026-12-18 23h dcpext0-usbc ok 1
 2026-12-19 01h hdmi conexion 5
 2026-12-19 01h hdmi ok 55
 2026-12-19 01h hdmi reauth 425

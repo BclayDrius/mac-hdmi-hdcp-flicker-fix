@@ -1,5 +1,7 @@
 # Teros flashing on the built-in HDMI port: root cause, experiment plan and fallbacks (M1 Pro, macOS 27.2.1)
 
+> **Erratum (checked in the kernel log after this synthesis):** the 22:31–00:30 Samsung session was on Port-USB-C@3 (DisplayPort over USB‑C) via DCPEXT0, not on the HDMI port; DCPEXT numbering is assigned dynamically. See [REPORTE.md §4](REPORTE.md). Also, 720p50 measured 35–36/min over its full window (39 was the first reading only).
+
 **Current state, measured read-only at 02:26:** the loop is still running. In the last 2 minutes there were 65 `RxStatus=0x08 REAUTH_REQ` events on DCPEXT0, about 32 per minute. The Teros (it reports itself as "HDMI") is set to 1280x720, and the Samsung S34CG50 is at 3440x1440 on USB-C. The checklist file the parent already wrote is at `CHECKLIST.md`, and the evidence files are in `evidence/`.
 
 ## Corrections to the task brief
@@ -57,7 +59,7 @@ These were confirmed against the local logs and ioreg:
 
 ## 2. Experiment plan (safe, reversible, no SIP changes)
 
-**How to measure every step.** The `(DCPEXT0)` tag is not part of the message text, so grep for it. In zsh, call `/usr/bin/log` because `log` is overridden.
+**How to measure every step.** The `(DCPEXT0)` tag is not part of the message text, so grep for it. In zsh, call `/usr/bin/log` because `log` can be shadowed by a shell function.
 
 ```
 /usr/bin/log show --last 2m --style compact --predicate 'process == "kernel" AND eventMessage CONTAINS "handleHDCP2IRQ"' | grep '(DCPEXT0)' | grep -c 'RxStatus=0x08'     # ÷2 = reauth/min

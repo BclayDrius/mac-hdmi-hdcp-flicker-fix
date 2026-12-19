@@ -2,13 +2,17 @@
 
 **[Español](#español) · [English](#english)**
 
-Monitor externo por el puerto HDMI de un Mac con Apple Silicon que muestra artefactos, flashes blancos y se va a negro cada pocos segundos. External monitor on an Apple Silicon Mac's HDMI port that glitches, flashes white and goes black every few seconds.
+**ES:** Monitor externo en el puerto HDMI de un Mac con chip Apple que tira artefactos, flashes blancos y se va a negro cada pocos segundos. Corre el script de abajo: si marca ~30 `reauth` por minuto en `/HDMI`, es este problema y lo que hay que hacer está en «Qué hacer, en orden».
+
+**EN:** External monitor on an Apple silicon Mac's HDMI port that glitches, flashes white and goes black every few seconds. Run the script below: ~30 `reauth` per minute on `/HDMI` means this is your problem; see "Fix, in order".
+
+Abre **Terminal** (Aplicaciones › Utilidades) y pega / Open **Terminal** (Applications › Utilities) and paste:
 
 ```bash
-git clone https://github.com/BclayDrius/mac-hdmi-hdcp-flicker-fix.git
-cd mac-hdmi-hdcp-flicker-fix
-./scripts/hdcp-check.sh 2
+curl -fsSLO https://raw.githubusercontent.com/BclayDrius/mac-hdmi-hdcp-flicker-fix/master/scripts/hdcp-check.sh && zsh hdcp-check.sh 2
 ```
+
+Con git / with git: `git clone https://github.com/BclayDrius/mac-hdmi-hdcp-flicker-fix.git && cd mac-hdmi-hdcp-flicker-fix && zsh scripts/hdcp-check.sh 2`
 
 ---
 
@@ -16,53 +20,79 @@ cd mac-hdmi-hdcp-flicker-fix
 
 ### ¿Es tu caso?
 
-- MacBook Pro 14"/16" (M1 Pro/Max en adelante) o Mac mini/Studio, con un monitor conectado al **puerto HDMI del Mac**.
-- El monitor muestra artefactos, flashes blancos, franjas, se va a negro y vuelve, sin parar.
-- En otro equipo el monitor funciona, o con otro monitor el Mac funciona.
-- El script de arriba muestra decenas de `reauth` por minuto.
+- Mac con chip Apple (M1 o posterior) con **puerto HDMI propio**: MacBook Pro 14"/16" de 2021 en adelante, Mac mini o Mac Studio. El caso se midió en un MacBook Pro 14" M1 Pro. En Mac mini hay reportes parecidos y en Mac Studio no está verificado. No aplica a Mac con Intel.
+- El monitor está enchufado a **ese puerto HDMI del Mac**, no a un adaptador USB‑C.
+- Artefactos, flashes blancos, franjas, negro y vuelve, sin parar.
+- El script marca **~30 `reauth` por minuto en un controlador con `/HDMI`**. `/HDMI` significa que el fallo pasa por el convertidor del puerto HDMI del Mac (`AppleDCPMCDP29XX`). Si los `reauth` salen en un controlador sin `/HDMI`, tu monitor está por USB‑C: la causa puede ser parecida, pero este caso no lo cubre.
 
-### Causa en una frase
+### Cómo leer el resultado
 
-macOS activa **HDCP** (la protección anticopia del HDMI) en toda pantalla externa aunque no estés viendo nada protegido. En los MacBook Pro el puerto HDMI pasa por un convertidor interno (MegaChips/Kinetic **MCDP2920**) que hace de repetidor HDCP. Si ese convertidor no logra autenticarse con tu monitor, macOS **reintenta cada ~1,8 s para siempre**, no baja a HDCP 1.4 y **no hay ningún ajuste para apagarlo**. Cada intento fallido es un parpadeo o artefacto en tu pantalla.
+Ejemplo real:
 
-### Cómo confirmarlo
-
-```bash
-./scripts/hdcp-check.sh 2      # últimos 2 minutos
-./scripts/hdcp-check.sh --live # en vivo
+```
+12-19 02:41 DCPEXT0 neg_fail 33
+12-19 02:41 DCPEXT0/HDMI reauth 33
+Total: reauth=65 auth_ok=0 neg_fail=65 unplug=0
+  reauth en / on DCPEXT0/HDMI: 65
+≈ 32.5 reauth/min: es el bucle HDCP de este repo (típico ~30/min).
 ```
 
-Si ves `reauth` y `neg_fail` en `DCPEXT0`/`DCPEXT1` a ritmo de ~30 por minuto, es esto. El script solo lee los registros del sistema, no cambia nada.
+- Cada línea es: fecha y minuto, controlador de pantalla, tipo de evento, cuántas veces. El primer y el último minuto pueden salir incompletos: fíjate en el total.
+- `reauth`: un intento HDCP fallido. **~30 por minuto = este problema.** 0 = no hay bucle.
+- `neg_fail`: macOS abortó la negociación; va a la par con `reauth`.
+- `auth_ok`: autenticación HDCP correcta. Unas pocas al conectar el monitor es normal.
+- `unplug`: el enlace se cayó entero (pantalla en negro más larga).
+- `DCPEXT0`, `DCPEXT1`: macOS los numera según el orden en que conectas las pantallas, así que `DCPEXT0` no siempre es el HDMI. Por eso el script marca con `/HDMI` las líneas del convertidor HDMI.
+- `zsh hdcp-check.sh --live` muestra el último minuto cada 30 segundos.
 
-A mano:
+A mano, una línea por fallo:
 
 ```bash
-/usr/bin/log show --last 2m --style compact --predicate 'process == "kernel" AND eventMessage CONTAINS "REAUTH_REQ"'
+/usr/bin/log show --last 2m --style compact --predicate 'process == "kernel" AND eventMessage CONTAINS "hdcpReauthenticationRequest"' | grep -c REAUTH_REQ
 ```
 
-Líneas típicas: `AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x08 REAUTH_REQ`, `abortHDCPNegotiation status=0xe00002eb`, `Negotiation failed`.
+Más de ~40 en 2 minutos es este bucle. En el registro se ve así: `AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x08:(null) REAUTH_REQ(null)(null)(null)`, seguido de `abortHDCPNegotiation status=0xe00002eb` (o `0xe00002c1`) y `Negotiation failed`.
+
+### Causa
+
+macOS activa **HDCP** (la protección anticopia del HDMI) en toda pantalla externa, aunque no estés viendo nada protegido. En los MacBook Pro el puerto HDMI pasa por un convertidor interno de DisplayPort a HDMI (MegaChips/Kinetic **MCDP2920**, confirmado en el MacBook Pro 14" de 2021) que además hace de repetidor HDCP: el Mac se autentica con el convertidor y el convertidor con tu monitor.
+
+Si ese segundo paso falla, el convertidor avisa con `REAUTH_REQ` y macOS **reintenta cada ~1,8 s sin parar** (salvo ventanas tranquilas al azar). No baja a HDCP 1.4 y **no se conoce ningún ajuste para apagarlo**. Lo más probable es que cada intento fallido se vea como un parpadeo o artefacto; no está medido cuadro a cuadro.
+
+Detalle técnico completo en el [reporte](docs/REPORTE.md).
 
 ### Qué hacer, en orden
 
-Gratis (mide después de cada paso, 2 minutos, varias veces):
+Después de cada paso corre `zsh hdcp-check.sh 2` tres veces en unos 10 minutos. **Quedó resuelto** si las tres dan `reauth=0` y la pantalla ya no parpadea. Si sigue en ~30 por minuto, pasa al siguiente paso.
 
-1. **Drenaje en frío**: desconecta el HDMI y el **cable de corriente del monitor** de la pared 60 s o más, apaga el Mac, enciende y conecta solo ese monitor.
-2. **Menú del monitor**: busca HDCP, versión HDMI (1.4/2.0) o CEC y cámbialos de a uno.
-3. **Otro cable HDMI**, certificado, de 1 m o menos, sin uniones.
+Gratis:
 
-Si no basta, saca el HDCP del camino:
+1. **Reinicio en frío, desenchufando todo.** Apaga el Mac (Apagar, no Reiniciar). Desconecta el cable HDMI y desenchufa el **cable de corriente del monitor** del tomacorriente. Espera al menos 60 segundos. Vuelve a enchufar el monitor, prende el Mac y conecta solo ese monitor. Apagar el monitor con su botón no basta: su chip HDMI sigue con corriente.
+2. **Menú del monitor.** Busca opciones de HDCP, versión HDMI (1.4/2.0) o CEC y cambia una a la vez. Muchos monitores genéricos no las tienen: si no aparecen, salta este paso.
+3. **Otro cable HDMI** certificado, de 1 m o menos, sin uniones ni adaptadores. Busca «cable HDMI Premium High Speed certificado 1 m».
+4. **Prueba cruzada.** Pon otro monitor en el HDMI del Mac y este monitor por USB‑C con un adaptador. Si el bucle sigue a este monitor, el problema es del monitor. Si el otro monitor también hace bucle en el HDMI, el problema está del lado del Mac.
 
-4. **Entrada VGA del monitor** con un convertidor activo HDMI → VGA (sigues usando el puerto HDMI del Mac). VGA no tiene HDCP.
-5. **Splitter HDMI 1×2 con alimentación** entre el Mac y el monitor, idealmente uno que documente "HDCP strip" o salida HDCP 1.4.
-6. **Adaptador DisplayLink** por USB (no usa HDCP; consume CPU).
+Si sigue, saca a este monitor de la negociación HDCP:
 
-No funciona (probado): cambiar resolución, Hz o formato de color; reiniciar el enlace con BetterDisplay; EDID personalizado; boot-args o desactivar SIP (no existe interruptor de HDCP).
+5. **Entrada VGA del monitor**, si la tiene (conector azul de 15 pines atrás). Compra un «convertidor HDMI a VGA activo con audio» y un cable VGA; sigues usando el puerto HDMI del Mac. El HDCP termina en el convertidor y el monitor deja de participar, porque VGA no lleva HDCP. La imagen se ve un poco más suave por ser analógica.
+6. **Splitter HDMI 1×2 con alimentación** entre el Mac y el monitor. Busca «splitter HDMI 1x2 HDCP strip» o «splitter HDMI 1x2 HDCP 1.4». Uno documentado es el Monoprice Blackbird 4K Pro (interruptor DIP 4 en «Active»). Los genéricos no lo documentan: cómpralo con devolución fácil. En un caso parecido con un Mac mini M4 bajó de un fallo cada 2 s a uno en 4 minutos ([NanoKVM #822](https://github.com/sipeed/NanoKVM/issues/822)).
+7. **Adaptador DisplayLink** por USB (chip DL‑3xxx o DL‑6xxx). No usa HDCP. Costes: necesita DisplayLink Manager y el permiso de Grabación de pantalla, gasta algo de CPU, el video protegido deja de reproducirse en **todas** las pantallas mientras esté activo, y el soporte para macOS 27 no está verificado.
+
+Con cualquiera de los tres, el script debería dejar de mostrar `reauth` en `/HDMI`. Si no, devuélvelo.
+
+> Nota: los equipos que quitan HDCP pueden estar restringidos por ley en algunos países, y con ellos no se reproduce contenido protegido. Revisa la normativa local.
+
+**No funciona (probado aquí):** cambiar resolución, Hz o formato de color (RGB / YCbCr); reiniciar el enlace con BetterDisplay (`reinitialize`).
+
+**No debería servir (según la investigación, no probado aquí):** un EDID personalizado. El HDCP se negocia con el monitor por DDC y no sale del EDID.
+
+**No lo intentes:** boot-args o desactivar SIP. No se conoce ningún interruptor de HDCP por esa vía y desactivar SIP deja el Mac menos seguro.
 
 ### Documentación
 
 - [Reporte técnico completo del caso](docs/REPORTE.md)
-- [Post: por qué tu monitor HDMI parpadea en el Mac](docs/post-es.md)
-- [Investigación con fuentes y verificación](docs/research-synthesis-en.md) · [hallazgos crudos](docs/research-raw-en.md)
+- [Post: mi monitor HDMI parpadea en el MacBook Pro](docs/post-es.md)
+- [Investigación con fuentes](docs/research-synthesis-en.md) · [hallazgos y verificación](docs/research-raw-en.md)
 - [Evidencia: EDID y muestra de registros](evidence/)
 
 ---
@@ -71,24 +101,34 @@ No funciona (probado): cambiar resolución, Hz o formato de color; reiniciar el 
 
 ### Is this you?
 
-- MacBook Pro 14"/16" (M1 Pro/Max or later) or Mac mini/Studio, monitor on the **Mac's built-in HDMI port**.
+- Apple silicon Mac (M1 or later) with its **own HDMI port**: 14"/16" MacBook Pro 2021 or later, Mac mini or Mac Studio. Measured on a 14" M1 Pro MacBook Pro; similar reports exist for Mac mini; Mac Studio is unverified. Not Intel Macs.
+- Monitor plugged into that built-in HDMI port, not a USB‑C adapter.
 - Constant artifacts, white flashes, bands, black screen and back.
-- `./scripts/hdcp-check.sh 2` shows dozens of `reauth` per minute.
+- The script shows **~30 `reauth` per minute on a controller marked `/HDMI`**. `/HDMI` means the failure goes through the Mac's HDMI converter (`AppleDCPMCDP29XX`). `DCPEXT0`/`DCPEXT1` numbers follow plug-in order, so `DCPEXT0` isn't always HDMI.
 
 ### Root cause
 
-macOS turns on **HDCP** for every external display, even with no protected content. On MacBook Pros the HDMI port goes through an internal DP→HDMI converter (MegaChips/Kinetic **MCDP2920**) that acts as an HDCP 1.4/2.2 repeater. If that converter can't finish authenticating with your monitor, the kernel logs `RxStatus=0x08 REAUTH_REQ`, aborts (`0xe00002eb`/`0xe00002c1`) and **retries every ~1.8 s forever**. It never falls back to HDCP 1.4 and there is **no user setting to disable HDCP** on Apple Silicon. Each failed cycle shows up as a glitch on screen.
+macOS turns on **HDCP** for every external display, even with no protected content. On MacBook Pros the HDMI port goes through an internal DP→HDMI converter (MegaChips/Kinetic **MCDP2920**, confirmed on the 2021 14" MacBook Pro) that acts as an HDCP 1.4/2.2 repeater: the Mac authenticates with the converter, the converter with your monitor.
+
+If the second hop fails, the converter raises `REAUTH_REQ` and macOS **retries every ~1.8 s** (apart from random quiet windows). It never falls back to HDCP 1.4, and **no setting to disable HDCP is known** on Apple silicon. Each failed cycle most likely shows up as a glitch; this hasn't been measured frame by frame.
 
 ### Fix, in order
 
-1. Cold drain: unplug HDMI **and the monitor's power cord** for 60 s+, shut the Mac down, boot with only that monitor.
-2. Monitor OSD: HDCP / HDMI version / CEC options.
-3. Certified HDMI cable ≤ 1 m, no couplers.
-4. Take HDCP out of the path: monitor's **VGA input** via an active HDMI→VGA converter, a **powered HDMI 1×2 splitter** that strips HDCP, or a **DisplayLink** adapter.
+After each step run `zsh hdcp-check.sh 2` three times over ~10 minutes. **Fixed** = `reauth=0` all three times and no flashing.
 
-Doesn't help (tested): resolution / refresh / RGB vs YCbCr, BetterDisplay `reinitialize`, custom EDID, boot-args or SIP (no HDCP switch exists).
+1. **Full power cycle**: shut the Mac down (Shut Down, not Restart), unplug HDMI *and the monitor's power cord* from the wall, wait 60 s+, plug the monitor back in, boot the Mac and connect only that monitor.
+2. **Monitor menu**: HDCP, HDMI version (1.4/2.0) or CEC options, one at a time. Skip if there are none.
+3. **Certified HDMI cable** ≤ 1 m, no couplers ("Premium High Speed certified HDMI cable").
+4. **Port swap test**: another monitor on the Mac's HDMI, this monitor on USB‑C. If the loop follows this monitor, it's the monitor.
+5. **VGA input** (if the monitor has one) through an "active HDMI to VGA converter with audio". HDCP ends at the converter; VGA carries none.
+6. **Powered 1×2 HDMI splitter** that strips HDCP ("HDMI 1x2 splitter HDCP strip"; e.g. Monoprice Blackbird 4K Pro, DIP 4 = Active). Measured on a similar Mac mini M4 loop ([NanoKVM #822](https://github.com/sipeed/NanoKVM/issues/822)).
+7. **DisplayLink USB adapter** (DL‑3xxx/DL‑6xxx chip): no HDCP, but it needs DisplayLink Manager and the Screen Recording permission, costs CPU, blocks protected video on all screens while active, and macOS 27 support is unverified.
 
-Full English write-up: [docs/post-en.md](docs/post-en.md).
+> Devices that strip HDCP may be legally restricted in some countries, and protected video won't play through them. Check local rules.
+
+**Doesn't help (tested here):** resolution / refresh / RGB vs YCbCr, BetterDisplay `reinitialize`. **Not expected to help (research, not tested here):** a custom EDID (HDCP isn't negotiated from the EDID). **Don't try:** boot-args or disabling SIP — no HDCP switch is known there, and turning SIP off weakens your Mac's security.
+
+Full write-up: [docs/post-en.md](docs/post-en.md).
 
 ---
 
