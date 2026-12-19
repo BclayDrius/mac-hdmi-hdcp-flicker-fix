@@ -1,0 +1,14 @@
+2026-12-18 12h otro conexion 1
+2026-12-18 12h otro ok 1
+2026-12-18 22h hdmi conexion 1
+2026-12-18 22h hdmi ok 1
+2026-12-18 23h hdmi ok 1
+2026-12-19 01h hdmi conexion 5
+2026-12-19 01h hdmi ok 55
+2026-12-19 01h hdmi reauth 425
+2026-12-19 01h otro conexion 2
+2026-12-19 01h otro ok 6
+2026-12-19 02h hdmi conexion 1
+2026-12-19 02h hdmi ok 2
+2026-12-19 02h hdmi reauth 11
+2026-12-19 02h otro ok 1

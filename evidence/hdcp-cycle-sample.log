@@ -1,0 +1,80 @@
+2026-12-19 01:51:12.683 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12112] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:12.685 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12115] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x08:(null) REAUTH_REQ(null)(null)(null)
+2026-12-19 01:51:12.687 E  kernel (DCPEXT0)  [AppleDCPMCDP29XX.cpp::2197] DCPAV[12116] AppleDCPMCDP29XX::printHDCPDebugReg REAUTH_REQ: HDCP22_ON_DP_DEBUG_CONTROL_STATUS=0x00, HDCP_AUTH_ERROR_CAUSE=0x01, HDCP22_ON_HDMI_FAILURE_CAUSE=0x08 0x00
+2026-12-19 01:51:12.687 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::478] DCPAV[12117] AppleDCPMCDP29XX::hdcpReauthenticationRequest REAUTH_REQ
+2026-12-19 01:51:12.687 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12118] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002eb
+2026-12-19 01:51:12.688 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12122] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=101
+2026-12-19 01:51:12.688 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::260] DCPAV[12123] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Negotiation failed...
+2026-12-19 01:51:12.688 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12124] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002c1
+2026-12-19 01:51:12.906 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::643] DCPAV[12132] AppleDCPMCDP29XX::updateCPConfiguration cpTypesMask=0x1 hdcp.protocolMask=0x3
+2026-12-19 01:51:12.909 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12134] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=102
+2026-12-19 01:51:12.909 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::254] DCPAV[12135] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Synchronizing with negotiation start...
+2026-12-19 01:51:12.911 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12136] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=105
+2026-12-19 01:51:12.911 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::254] DCPAV[12137] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Synchronizing with negotiation start...
+2026-12-19 01:51:13.030 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12138] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=108
+2026-12-19 01:51:13.037 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12139] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:13.039 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12142] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x02:(null)(null) H'_AVAILABLE(null)(null)
+2026-12-19 01:51:13.042 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12146] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=112
+2026-12-19 01:51:13.063 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12147] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=117
+2026-12-19 01:51:13.166 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12148] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:13.168 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12151] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x08:(null) REAUTH_REQ(null)(null)(null)
+2026-12-19 01:51:13.170 E  kernel (DCPEXT0)  [AppleDCPMCDP29XX.cpp::2197] DCPAV[12152] AppleDCPMCDP29XX::printHDCPDebugReg REAUTH_REQ: HDCP22_ON_DP_DEBUG_CONTROL_STATUS=0x00, HDCP_AUTH_ERROR_CAUSE=0x01, HDCP22_ON_HDMI_FAILURE_CAUSE=0x02 0x00
+2026-12-19 01:51:13.170 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::478] DCPAV[12153] AppleDCPMCDP29XX::hdcpReauthenticationRequest REAUTH_REQ
+2026-12-19 01:51:13.170 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12154] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002eb
+2026-12-19 01:51:13.171 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12158] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=101
+2026-12-19 01:51:13.171 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::260] DCPAV[12159] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Negotiation failed...
+2026-12-19 01:51:13.171 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12160] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002c1
+2026-12-19 01:51:13.590 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::643] DCPAV[12168] AppleDCPMCDP29XX::updateCPConfiguration cpTypesMask=0x1 hdcp.protocolMask=0x3
+2026-12-19 01:51:13.592 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12170] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=102
+2026-12-19 01:51:13.592 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::254] DCPAV[12171] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Synchronizing with negotiation start...
+2026-12-19 01:51:13.594 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12172] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=105
+2026-12-19 01:51:13.594 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::254] DCPAV[12173] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Synchronizing with negotiation start...
+2026-12-19 01:51:13.710 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12174] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=108
+2026-12-19 01:51:13.715 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12175] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:13.717 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12178] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x02:(null)(null) H'_AVAILABLE(null)(null)
+2026-12-19 01:51:13.720 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12182] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=112
+2026-12-19 01:51:13.741 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12183] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=117
+2026-12-19 01:51:14.023 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12184] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:14.025 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12187] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x08:(null) REAUTH_REQ(null)(null)(null)
+2026-12-19 01:51:14.026 E  kernel (DCPEXT0)  [AppleDCPMCDP29XX.cpp::2197] DCPAV[12188] AppleDCPMCDP29XX::printHDCPDebugReg REAUTH_REQ: HDCP22_ON_DP_DEBUG_CONTROL_STATUS=0x00, HDCP_AUTH_ERROR_CAUSE=0x01, HDCP22_ON_HDMI_FAILURE_CAUSE=0x08 0x00
+2026-12-19 01:51:14.026 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::478] DCPAV[12189] AppleDCPMCDP29XX::hdcpReauthenticationRequest REAUTH_REQ
+2026-12-19 01:51:14.026 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12190] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002eb
+2026-12-19 01:51:14.027 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12194] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=101
+2026-12-19 01:51:14.027 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::260] DCPAV[12195] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Negotiation failed...
+2026-12-19 01:51:14.027 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12196] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002c1
+2026-12-19 01:51:14.846 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::643] DCPAV[12204] AppleDCPMCDP29XX::updateCPConfiguration cpTypesMask=0x1 hdcp.protocolMask=0x3
+2026-12-19 01:51:14.848 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12206] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=102
+2026-12-19 01:51:14.848 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::254] DCPAV[12207] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Synchronizing with negotiation start...
+2026-12-19 01:51:14.850 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12208] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=105
+2026-12-19 01:51:14.850 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::254] DCPAV[12209] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Synchronizing with negotiation start...
+2026-12-19 01:51:14.968 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12210] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=108
+2026-12-19 01:51:14.974 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12211] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:14.976 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12214] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x02:(null)(null) H'_AVAILABLE(null)(null)
+2026-12-19 01:51:14.979 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12218] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=112
+2026-12-19 01:51:15.000 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12219] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=117
+2026-12-19 01:51:15.212 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12220] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:15.214 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12223] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x08:(null) REAUTH_REQ(null)(null)(null)
+2026-12-19 01:51:15.216 E  kernel (DCPEXT0)  [AppleDCPMCDP29XX.cpp::2197] DCPAV[12224] AppleDCPMCDP29XX::printHDCPDebugReg REAUTH_REQ: HDCP22_ON_DP_DEBUG_CONTROL_STATUS=0x00, HDCP_AUTH_ERROR_CAUSE=0x01, HDCP22_ON_HDMI_FAILURE_CAUSE=0x02 0x00
+2026-12-19 01:51:15.216 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::478] DCPAV[12225] AppleDCPMCDP29XX::hdcpReauthenticationRequest REAUTH_REQ
+2026-12-19 01:51:15.216 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12226] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002eb
+2026-12-19 01:51:15.217 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12230] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=101
+2026-12-19 01:51:15.217 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::260] DCPAV[12231] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Negotiation failed...
+2026-12-19 01:51:15.217 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12232] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002c1
+2026-12-19 01:51:16.835 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::643] DCPAV[12240] AppleDCPMCDP29XX::updateCPConfiguration cpTypesMask=0x1 hdcp.protocolMask=0x3
+2026-12-19 01:51:16.838 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12242] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=102
+2026-12-19 01:51:16.838 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::254] DCPAV[12243] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Synchronizing with negotiation start...
+2026-12-19 01:51:16.840 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12244] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=105
+2026-12-19 01:51:16.840 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::254] DCPAV[12245] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Synchronizing with negotiation start...
+2026-12-19 01:51:16.957 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12246] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=108
+2026-12-19 01:51:16.963 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12247] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:16.965 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12250] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x02:(null)(null) H'_AVAILABLE(null)(null)
+2026-12-19 01:51:16.969 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12254] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=112
+2026-12-19 01:51:16.989 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12255] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=1 maxHDCPContentType=0 state=117
+2026-12-19 01:51:17.305 E  kernel (DCPEXT0)  [AppleDCPDPTXController.cpp::3757] DCPAV[12256] AppleDCPDPTXController::handleIrqHpdEvent dispatching IRQ_HPD, device=0x97
+2026-12-19 01:51:17.307 E  kernel (DCPEXT0)  [DCPDPService.cpp::3583] DCPAV[12259] AppleDCPMCDP29XX::handleHDCP2IRQ CP_IRQ: RxStatus=0x08:(null) REAUTH_REQ(null)(null)(null)
+2026-12-19 01:51:17.308 E  kernel (DCPEXT0)  [AppleDCPMCDP29XX.cpp::2197] DCPAV[12260] AppleDCPMCDP29XX::printHDCPDebugReg REAUTH_REQ: HDCP22_ON_DP_DEBUG_CONTROL_STATUS=0x00, HDCP_AUTH_ERROR_CAUSE=0x01, HDCP22_ON_HDMI_FAILURE_CAUSE=0x08 0x00
+2026-12-19 01:51:17.308 E  kernel (DCPEXT0)  [DCPAVServiceCP.cpp::478] DCPAV[12261] AppleDCPMCDP29XX::hdcpReauthenticationRequest REAUTH_REQ
+2026-12-19 01:51:17.308 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12262] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002eb
+2026-12-19 01:51:17.309 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::243] DCPAV[12266] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated authenticated=0 negotiating=0 maxHDCPContentType=0 state=101
+2026-12-19 01:51:17.309 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::260] DCPAV[12267] AppleDCPDPTXHDCP2Controller::hdcpAuthSessionActionGated Negotiation failed...
+2026-12-19 01:51:17.309 E  kernel (DCPEXT0)  [AppleDCPDPTXHDCP2Controller.cpp::56] DCPAV[12268] AppleDCPDPTXHDCP2Controller::abortHDCPNegotiation status=0xe00002c1
